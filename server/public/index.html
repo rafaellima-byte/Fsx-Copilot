@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FSX CoPilot v4 — Fase 4 (HUD + Checklists + Mapa + Mod Menu v2)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>FSX CoPilot v4 — Shared Cockpit</h1>
+        <span class="subtitle">HUD no FSX (F9) · Checklists JSON + Auto-Check · Mapa ao Vivo &amp; Aproximacao Rapida · Mod Menu v2 com Checkpoint</span>
+      </div>
+      <div class="conn-bar">
+        <input type="text" id="roomInput" value="FSX01" placeholder="Sala">
+        <input type="text" id="nameInput" value="Piloto1" placeholder="Callsign">
+        <button type="button" id="connectBtn" class="btn-primary">Conectar</button>
+        <button type="button" id="toggleDrawerBtn" class="btn-mod">Mod Menu v2</button>
+        <button type="button" id="soundToggleBtn" class="ctrl-btn on">Audio: ON</button>
+        <span class="pill mono" id="pingBadge">RTT: -- ms</span>
+        <span class="pill mono" id="hzBadge">TX: -- Hz</span>
+      </div>
+    </header>
+
+    <div id="mismatchAlert" class="alert hidden">
+      Aeronaves diferentes detectadas nos simuladores conectados. Carreguem o mesmo modelo no FSX para alinhamento exato.
+    </div>
+
+    <main class="main-grid">
+      <!-- COLUNA ESQUERDA -->
+      <div class="col-left">
+        <section class="card">
+          <div class="card-header">
+            <span>Tripulacao &amp; Autoridade de Voo</span>
+            <span id="roomCodeBadge" class="mono muted">Desconectado</span>
+          </div>
+
+          <div id="crewList" class="crew-list">
+            <div class="empty">Aguardando FsxCoPilotBridge.exe conectar nesta sala.</div>
+          </div>
+
+          <div class="authority-actions">
+            <button type="button" id="swapControlBtn" class="btn-success" disabled>
+              Passar Manche + Manetes (Your Controls)
+            </button>
+            <button type="button" id="forceResyncBtn" class="btn-small" disabled title="Copia todos os botoes do PF para o PM">
+              Ressincronizar
+            </button>
+          </div>
+          <div class="hint-note">
+            Apenas o <strong>PF</strong> movimenta manche, pedais e manetes. Pressione <strong>F9</strong> no FSX (modo janela/borderless) para abrir ou recolher a pilula HUD sobre o jogo.
+          </div>
+        </section>
+
+        <!-- Telemetria de Voo (PFD) -->
+        <section class="card">
+          <div class="card-header">
+            <span>Instrumentos de Voo (PFD)</span>
+            <span id="groundBadge" class="mono muted">--</span>
+          </div>
+          <div class="aircraft-line mono" id="aircraftBadge">Nenhuma aeronave conectada</div>
+          <div class="telemetry-grid">
+            <div class="metric"><span class="label">IAS</span><strong id="mIas" class="mono">-- kt</strong></div>
+            <div class="metric"><span class="label">GS / Mach</span><strong id="mGs" class="mono">-- / .00</strong></div>
+            <div class="metric"><span class="label">Altitude</span><strong id="mAlt" class="mono">-- ft</strong></div>
+            <div class="metric"><span class="label">AGL</span><strong id="mAgl" class="mono">-- ft</strong></div>
+            <div class="metric"><span class="label">Proa (T)</span><strong id="mHdg" class="mono">--- deg</strong></div>
+            <div class="metric"><span class="label">V/S</span><strong id="mVs" class="mono">-- fpm</strong></div>
+            <div class="metric"><span class="label">Pitch / Bank</span><strong id="mAtt" class="mono">0.0 / 0.0</strong></div>
+            <div class="metric"><span class="label">G-Force</span><strong id="mGforce" class="mono">1.00 G</strong></div>
+            <div class="metric"><span class="label">QNH / Zulu</span><strong id="mQnhZulu" class="mono">1013 / --:--Z</strong></div>
+          </div>
+          <div id="landingReportBox" class="landing-box hidden mono"></div>
+        </section>
+
+        <!-- Log & Interfone -->
+        <section class="card">
+          <div class="card-header">
+            <span>Log &amp; Interfone da Cabine</span>
+            <button type="button" id="clearLogBtn" class="btn-small">Limpar</button>
+          </div>
+          <div id="logBox" class="log-box mono"></div>
+          <div class="chat-bar">
+            <input type="text" id="chatInput" placeholder="Mensagem rapida (tambem aparece na tela do FSX)...">
+            <button type="button" id="chatSendBtn">Enviar</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUNA DIREITA: Glass Cockpit + Checklist + Mapa -->
+      <div class="col-right">
+        <section class="card deck-card">
+          <nav class="tabs">
+            <button type="button" class="tab active" data-tab="checklist">Checklist</button>
+            <button type="button" class="tab" data-tab="map">Mapa &amp; Final</button>
+            <button type="button" class="tab" data-tab="mcp">MCP (AP)</button>
+            <button type="button" class="tab" data-tab="controls">Controles &amp; Motores</button>
+            <button type="button" class="tab" data-tab="radios">Radios &amp; QNH</button>
+            <button type="button" class="tab" data-tab="systems">Luzes &amp; Eletrica</button>
+          </nav>
+
+          <!-- ABA 1: CHECKLIST ADAPTAVEL (JSON + AUTO-CHECK) -->
+          <div class="tab-panel active" id="tab-checklist">
+            <div class="checklist-toolbar">
+              <select id="checklistSelect" disabled></select>
+              <button type="button" id="btnChecklistAuto" class="ctrl-btn on" disabled>Auto-Check: ON</button>
+              <button type="button" id="btnChecklistReset" class="btn-small" disabled>Zerar</button>
+              <button type="button" id="btnChecklistImport" class="btn-small" disabled>Importar .json</button>
+              <button type="button" id="btnChecklistExport" class="btn-small" disabled>Baixar .json</button>
+              <input type="file" id="checklistFileInput" accept=".json" class="hidden">
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-top">
+                <span id="checklistTitle" class="muted">Checklist</span>
+                <span id="checklistCounter" class="mono">0 / 0</span>
+              </div>
+              <div class="progress-track"><div id="checklistBar" class="progress-fill"></div></div>
+            </div>
+
+            <div id="checklistBody" class="checklist-body">
+              <div class="empty">Conecte ao servidor para carregar as checklists.</div>
+            </div>
+          </div>
+
+          <!-- ABA 2: MAPA AO VIVO & APROXIMACAO RAPIDA -->
+          <div class="tab-panel" id="tab-map">
+            <div class="map-toolbar">
+              <button type="button" id="btnMapCenter" class="btn-small">Centralizar Aviao</button>
+              <button type="button" id="btnMapClearTrail" class="btn-small" disabled>Limpar Trilha</button>
+              <button type="button" id="btnImportPln" class="btn-small" disabled>Importar Plano .pln</button>
+              <input type="file" id="plnFileInput" accept=".pln,.xml" class="hidden">
+              <span id="mapCoordsBadge" class="mono muted" style="margin-left:auto;font-size:11px;">Lat: -- | Lon: --</span>
+            </div>
+
+            <div id="liveMap" class="live-map"></div>
+            <canvas id="fallbackMapCanvas" class="live-map hidden"></canvas>
+
+            <div class="approach-box">
+              <div class="sub-header">
+                <span>Aproximacao Rapida para Final (Rampa 3 deg + SNAP Sincronizado)</span>
+                <span class="muted" style="font-size:10px;">Clique no mapa para preencher Lat/Lon da cabeceira</span>
+              </div>
+              <div class="approach-presets">
+                <select id="approachPresetSelect">
+                  <option value="">-- Selecionar Aeroporto/Pista Preset --</option>
+                  <option value="-23.4356,-46.4731,2461,95,SBGR Guarulhos RWY 09R">SBGR Guarulhos — RWY 09R (SP)</option>
+                  <option value="-23.6261,-46.6564,2631,169,SBSP Congonhas RWY 17R">SBSP Congonhas — RWY 17R (SP)</option>
+                  <option value="-22.9105,-43.1631,11,22,SBRJ Santos Dumont RWY 02R">SBRJ Santos Dumont — RWY 02R (RJ)</option>
+                  <option value="-10.2915,-48.3570,774,142,SBPJ Palmas RWY 14">SBPJ Palmas — RWY 14 (TO)</option>
+                  <option value="55.5915,37.2615,685,240,UUWW Vnukovo RWY 24">UUWW Vnukovo — RWY 24 (Moscou)</option>
+                  <option value="18.0410,-63.1089,13,96,TNCM Princess Juliana RWY 10">TNCM St. Maarten — RWY 10</option>
+                  <option value="40.6398,-73.7789,13,314,KJFK New York RWY 31L">KJFK New York — RWY 31L</option>
+                </select>
+                <button type="button" id="btnLaunchApproach" class="btn-success" disabled>Teleportar para Final</button>
+              </div>
+              <div class="approach-inputs">
+                <label><span>Lat Cabeceira</span><input type="number" step="0.0001" id="apLat" placeholder="-23.4356"></label>
+                <label><span>Lon Cabeceira</span><input type="number" step="0.0001" id="apLon" placeholder="-46.4731"></label>
+                <label><span>Elev (ft)</span><input type="number" id="apElev" value="0"></label>
+                <label><span>Rumo Pista</span><input type="number" id="apHdg" min="0" max="359" value="90"></label>
+                <label><span>Dist (NM)</span><input type="number" id="apDist" min="1" max="20" value="5"></label>
+                <label><span>Vel (kt)</span><input type="number" id="apSpd" min="90" max="220" value="145"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 3: MCP -->
+          <div class="tab-panel" id="tab-mcp">
+            <div class="sub-header">
+              <span>Modos Principais (Livre para PF e PM)</span>
+              <span id="apStatusBadge" class="mono muted">AP: OFF</span>
+            </div>
+            <div class="btn-grid-3">
+              <button type="button" id="btnApMaster" class="ctrl-btn" disabled>AP Master: OFF</button>
+              <button type="button" id="btnFd" class="ctrl-btn" disabled>Flight Dir: OFF</button>
+              <button type="button" id="btnAtArm" class="ctrl-btn" disabled>A/T Arm: OFF</button>
+              <button type="button" id="btnApNav" class="ctrl-btn" disabled>NAV1 Hold</button>
+              <button type="button" id="btnApApr" class="ctrl-btn" disabled>APR Hold</button>
+              <button type="button" id="btnApYd" class="ctrl-btn" disabled>Yaw Damper</button>
+            </div>
+            <div class="sub-header" style="margin-top:6px;"><span>Seletores MCP (Last-Writer-Wins)</span></div>
+            <div class="mcp-rows">
+              <div class="mcp-row">
+                <button type="button" id="btnApHdg" class="ctrl-btn" disabled>HDG HOLD</button>
+                <span class="mcp-val mono" id="valApHdg">--- deg</span>
+                <input type="number" id="inApHdg" min="0" max="359" placeholder="0-359">
+                <button type="button" id="setApHdg" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <button type="button" id="btnApAlt" class="ctrl-btn" disabled>ALT HOLD</button>
+                <span class="mcp-val mono" id="valApAlt">----- ft</span>
+                <input type="number" id="inApAlt" min="0" max="60000" step="100" placeholder="Pes">
+                <button type="button" id="setApAlt" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <button type="button" id="btnApVs" class="ctrl-btn" disabled>V/S HOLD</button>
+                <span class="mcp-val mono" id="valApVs">---- fpm</span>
+                <input type="number" id="inApVs" min="-6000" max="6000" step="100" placeholder="fpm">
+                <button type="button" id="setApVs" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <button type="button" id="btnApSpd" class="ctrl-btn" disabled>IAS HOLD</button>
+                <span class="mcp-val mono" id="valApSpd">--- kt</span>
+                <input type="number" id="inApSpd" min="60" max="500" step="5" placeholder="Nos">
+                <button type="button" id="setApSpd" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <button type="button" id="btnApMach" class="ctrl-btn" disabled>MACH HOLD</button>
+                <span class="mcp-val mono" id="valApMach">.00</span>
+                <input type="number" id="inApMach" min="0.20" max="0.99" step="0.01" placeholder="0.78">
+                <button type="button" id="setApMach" class="btn-small" disabled>Set</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 4: CONTROLES & MOTORES -->
+          <div class="tab-panel" id="tab-controls">
+            <div class="sub-header"><span>Superficies Primarias &amp; Trim (Exclusivo PF)</span></div>
+            <div class="bars-grid">
+              <div class="bar-item">
+                <div class="bar-top"><span>Profundor (Elevator)</span><span id="txtElv" class="mono">0%</span></div>
+                <div class="bar-track center"><div id="barElv" class="bar-fill"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Aileron</span><span id="txtAil" class="mono">0%</span></div>
+                <div class="bar-track center"><div id="barAil" class="bar-fill"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Leme (Rudder)</span><span id="txtRud" class="mono">0%</span></div>
+                <div class="bar-track center"><div id="barRud" class="bar-fill"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Compensador (Trim)</span><span id="txtTrim" class="mono">0.0 deg</span></div>
+                <div class="bar-track center"><div id="barTrim" class="bar-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="sub-header" style="margin-top:6px;"><span>Manetes (Throttle / Prop / Mixture 1-4)</span></div>
+            <div class="bars-grid">
+              <div class="bar-item">
+                <div class="bar-top"><span>Throttle Eng 1 / 2</span><span id="txtThr" class="mono">0% / 0%</span></div>
+                <div class="bar-track"><div id="barThr1" class="bar-fill ok"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Throttle Eng 3 / 4</span><span id="txtThr34" class="mono">0% / 0%</span></div>
+                <div class="bar-track"><div id="barThr2" class="bar-fill ok"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Helice (Prop 1 / 2)</span><span id="txtProp" class="mono">0% / 0%</span></div>
+                <div class="bar-track"><div id="barProp1" class="bar-fill"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Mistura (Mix 1 / 2)</span><span id="txtMix" class="mono">0% / 0%</span></div>
+                <div class="bar-track"><div id="barMix1" class="bar-fill warn"></div></div>
+              </div>
+            </div>
+
+            <div class="sub-header" style="margin-top:6px;"><span>Motores, Magnetos, Combustivel &amp; Cowl Flaps</span></div>
+            <div class="btn-grid-3">
+              <button type="button" id="btnFuelPump1" class="ctrl-btn" disabled>Fuel Pump 1</button>
+              <button type="button" id="btnFuelPump2" class="ctrl-btn" disabled>Fuel Pump 2</button>
+              <button type="button" id="btnStarter1" class="ctrl-btn" disabled>Starter 1</button>
+              <button type="button" id="btnFuelValve1" class="ctrl-btn" disabled>Fuel Valve 1</button>
+              <button type="button" id="btnFuelValve2" class="ctrl-btn" disabled>Fuel Valve 2</button>
+              <button type="button" id="btnStarter2" class="ctrl-btn" disabled>Starter 2</button>
+              <button type="button" id="btnMag1" class="ctrl-btn" disabled>Mag 1: --</button>
+              <button type="button" id="btnMag2" class="ctrl-btn" disabled>Mag 2: --</button>
+              <button type="button" id="btnCowlToggle" class="ctrl-btn" disabled>Cowl Flaps: 0%</button>
+            </div>
+
+            <div class="sub-header" style="margin-top:6px;"><span>Trem de Pouso, Flaps, Spoilers e Freios</span></div>
+            <div class="btn-grid-3">
+              <button type="button" id="btnGear" class="ctrl-btn" disabled>Trem: --</button>
+              <button type="button" id="btnParkBrake" class="ctrl-btn" disabled>Freio Estac.: --</button>
+              <button type="button" id="btnSpoilersArm" class="ctrl-btn" disabled>Spoilers Arm: --</button>
+              <button type="button" id="btnFlapsUp" class="ctrl-btn" disabled>Flaps -</button>
+              <button type="button" id="btnFlapsDown" class="ctrl-btn" disabled>Flaps +</button>
+              <div class="readout-box mono" id="flapsStatus">Flaps: 0</div>
+              <button type="button" id="btnSpoilersToggle" class="ctrl-btn" disabled>Spoilers: 0%</button>
+              <button type="button" id="btnAutoBrakeDec" class="ctrl-btn" disabled>Autobrake -</button>
+              <button type="button" id="btnAutoBrakeInc" class="ctrl-btn" disabled>Autobrake + (<span id="valAutoBrake">0</span>)</button>
+            </div>
+          </div>
+
+          <!-- ABA 5: RADIOS & QNH -->
+          <div class="tab-panel" id="tab-radios">
+            <div class="sub-header"><span>Comunicacao (COM1 / COM2)</span></div>
+            <div class="radio-rows">
+              <div class="radio-row">
+                <span class="radio-tag mono">COM1</span>
+                <span class="freq-act mono" id="valCom1Act">122.80</span>
+                <span class="freq-stby mono" id="valCom1Stby">118.00</span>
+                <input type="text" id="inCom1" placeholder="118.50">
+                <button type="button" id="setCom1" class="btn-small" disabled>Stby</button>
+                <button type="button" id="swapCom1" class="btn-small" disabled>Swap</button>
+              </div>
+              <div class="radio-row">
+                <span class="radio-tag mono">COM2</span>
+                <span class="freq-act mono" id="valCom2Act">122.80</span>
+                <span class="freq-stby mono" id="valCom2Stby">118.00</span>
+                <input type="text" id="inCom2" placeholder="121.90">
+                <button type="button" id="setCom2" class="btn-small" disabled>Stby</button>
+                <button type="button" id="swapCom2" class="btn-small" disabled>Swap</button>
+              </div>
+            </div>
+
+            <div class="sub-header" style="margin-top:6px;"><span>Navegacao (NAV1 / NAV2)</span></div>
+            <div class="radio-rows">
+              <div class="radio-row">
+                <span class="radio-tag mono">NAV1</span>
+                <span class="freq-act mono" id="valNav1Act">110.50</span>
+                <span class="freq-stby mono" id="valNav1Stby">113.00</span>
+                <input type="text" id="inNav1" placeholder="110.50">
+                <button type="button" id="setNav1" class="btn-small" disabled>Stby</button>
+                <button type="button" id="swapNav1" class="btn-small" disabled>Swap</button>
+              </div>
+              <div class="radio-row">
+                <span class="radio-tag mono">NAV2</span>
+                <span class="freq-act mono" id="valNav2Act">110.50</span>
+                <span class="freq-stby mono" id="valNav2Stby">113.00</span>
+                <input type="text" id="inNav2" placeholder="114.20">
+                <button type="button" id="setNav2" class="btn-small" disabled>Stby</button>
+                <button type="button" id="swapNav2" class="btn-small" disabled>Swap</button>
+              </div>
+            </div>
+
+            <div class="sub-header" style="margin-top:6px;"><span>Transponder, OBS e Altimetro (QNH)</span></div>
+            <div class="mcp-rows">
+              <div class="mcp-row">
+                <span class="radio-tag mono">XPDR</span>
+                <span class="mcp-val mono" id="valXpdr">1200</span>
+                <input type="text" id="inXpdr" maxlength="4" placeholder="1200">
+                <button type="button" id="setXpdr" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <span class="radio-tag mono">OBS 1</span>
+                <span class="mcp-val mono" id="valObs1">000 deg</span>
+                <input type="number" id="inObs1" min="0" max="359" placeholder="0-359">
+                <button type="button" id="setObs1" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <span class="radio-tag mono">OBS 2</span>
+                <span class="mcp-val mono" id="valObs2">000 deg</span>
+                <input type="number" id="inObs2" min="0" max="359" placeholder="0-359">
+                <button type="button" id="setObs2" class="btn-small" disabled>Set</button>
+              </div>
+              <div class="mcp-row">
+                <button type="button" id="btnQnhStd" class="ctrl-btn" disabled>STD 1013</button>
+                <span class="mcp-val mono" id="valQnh">1013.2 hPa</span>
+                <input type="number" id="inQnh" min="940" max="1060" step="0.5" placeholder="1013">
+                <button type="button" id="setQnh" class="btn-small" disabled>Set</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 6: LUZES & ELETRICA -->
+          <div class="tab-panel" id="tab-systems">
+            <div class="sub-header"><span>Iluminacao Completa (10 Circuitos)</span></div>
+            <div class="btn-grid-3">
+              <button type="button" id="btnLightNav" class="ctrl-btn" disabled>NAV</button>
+              <button type="button" id="btnLightBeacon" class="ctrl-btn" disabled>BEACON</button>
+              <button type="button" id="btnLightLanding" class="ctrl-btn" disabled>LANDING</button>
+              <button type="button" id="btnLightTaxi" class="ctrl-btn" disabled>TAXI</button>
+              <button type="button" id="btnLightStrobe" class="ctrl-btn" disabled>STROBE</button>
+              <button type="button" id="btnLightPanel" class="ctrl-btn" disabled>PANEL</button>
+              <button type="button" id="btnLightRecog" class="ctrl-btn" disabled>RECOG</button>
+              <button type="button" id="btnLightWing" class="ctrl-btn" disabled>WING</button>
+              <button type="button" id="btnLightLogo" class="ctrl-btn" disabled>LOGO</button>
+              <button type="button" id="btnLightCabin" class="ctrl-btn" disabled>CABIN</button>
+            </div>
+
+            <div class="sub-header" style="margin-top:8px;"><span>Eletrica &amp; Anti-Gelo</span></div>
+            <div class="btn-grid-3">
+              <button type="button" id="btnBattery" class="ctrl-btn" disabled>Bateria</button>
+              <button type="button" id="btnAvionics" class="ctrl-btn" disabled>Avionicos</button>
+              <button type="button" id="btnAlt1" class="ctrl-btn" disabled>Alternador 1</button>
+              <button type="button" id="btnAlt2" class="ctrl-btn" disabled>Alternador 2</button>
+              <button type="button" id="btnPitot" class="ctrl-btn" disabled>Pitot Heat</button>
+              <button type="button" id="btnDeice" class="ctrl-btn" disabled>De-Ice Estrut.</button>
+              <button type="button" id="btnPropDeice" class="ctrl-btn" disabled>Prop De-Ice</button>
+            </div>
+
+            <div class="sub-header" style="margin-top:8px;"><span>Ambiente &amp; Horario</span></div>
+            <div class="btn-grid-2">
+              <button type="button" id="btnSyncTime" class="btn-primary" disabled>Sincronizar Horario Zulu no PM</button>
+              <button type="button" id="btnBaroAuto" class="ctrl-btn" disabled>Ajustar Barometro (Tecla B)</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- GAVETA LATERAL: MOD MENU v2 -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="modDrawer" class="mod-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Mod Menu v2 — Sincronizado</h2>
+        <span class="subtitle">Com SNAP instantaneo no PM, Checkpoint automatico e Break Rapido</span>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="btn-small">Fechar</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="break-panel">
+        <button type="button" id="btnBreakRevert" class="btn-break full-width" data-mod="BREAK_REVERT" disabled>
+          BREAK RAPIDO — Cancelar Tudo e Reverter ao Checkpoint
+        </button>
+        <div class="btn-grid-2" style="margin-top:6px;">
+          <button type="button" class="btn-small" data-mod="SAVE_CHECKPOINT" disabled>Salvar Checkpoint Agora</button>
+          <button type="button" id="btnModLock" class="ctrl-btn on" disabled>Mod Menu: LIBERADO</button>
+        </div>
+      </div>
+
+      <div class="mod-section">
+        <div class="sub-header"><span>Propulsao &amp; Velocidade</span></div>
+        <div class="mod-grid">
+          <button type="button" class="mod-btn" data-mod="BOOST_SPEED" data-val="250" disabled>Turbo +250 kt</button>
+          <button type="button" class="mod-btn hot" data-mod="BOOST_SPEED" data-val="650" disabled>Impulso Mach 2</button>
+          <button type="button" class="mod-btn" data-mod="JATO_TAKEOFF" disabled>Decolagem JATO</button>
+          <button type="button" class="mod-btn" data-mod="AIR_BRAKE_STOP" disabled>Freio Cosmico (0 kt)</button>
+        </div>
+      </div>
+
+      <div class="mod-section">
+        <div class="sub-header"><span>Acrobacias &amp; Fisica (SNAP)</span></div>
+        <div class="mod-grid">
+          <button type="button" class="mod-btn" data-mod="BARREL_ROLL" disabled>Barrel Roll 360</button>
+          <button type="button" class="mod-btn" data-mod="BACKFLIP" disabled>Backflip Mortal</button>
+          <button type="button" class="mod-btn" data-mod="INVERT_180" disabled>Inverter 180</button>
+          <button type="button" class="mod-btn" data-mod="KANGAROO_HOP" disabled>Pulo de Canguru</button>
+          <button type="button" class="mod-btn" data-mod="ROCKET_JUMP" disabled>Catapulta Vertical</button>
+          <button type="button" class="mod-btn hot" data-mod="TELEPORT_SKY" data-val="15000" disabled>Teleporte +15.000 ft</button>
+          <button type="button" class="mod-btn" data-mod="CROSSWIND_GUST" disabled>Rajada Lateral (Windshear)</button>
+          <button type="button" class="mod-btn danger" data-mod="BLACKOUT_PRANK" disabled>Blackout Total</button>
+        </div>
+      </div>
+
+      <div class="mod-section">
+        <div class="sub-header"><span>Modos Continuos (Clique para Ligar / Desligar)</span></div>
+        <div class="mod-grid">
+          <button type="button" id="modAfterburner" class="mod-btn toggle" data-mod="TOGGLE_AFTERBURNER" disabled>Foguete Infinito: OFF</button>
+          <button type="button" id="modZeroG" class="mod-btn toggle" data-mod="TOGGLE_ZERO_G" disabled>Gravidade Zero: OFF</button>
+          <button type="button" id="modLunarG" class="mod-btn toggle" data-mod="TOGGLE_LUNAR_G" disabled>Gravidade Lunar: OFF</button>
+          <button type="button" id="modTurbulence" class="mod-btn toggle" data-mod="TOGGLE_TURBULENCE" disabled>Furacao / Caos: OFF</button>
+          <button type="button" id="modDisco" class="mod-btn toggle" data-mod="TOGGLE_DISCO" disabled>Festa das Luzes: OFF</button>
+          <button type="button" class="mod-btn danger" data-mod="ENGINE_PRANK" disabled>Apagar Motores</button>
+        </div>
+      </div>
+
+      <div class="mod-section rescue-box">
+        <div class="sub-header"><span>Recuperacao Onde Voce Estiver</span></div>
+        <button type="button" class="btn-success full-width" data-mod="RESCUE_LEVEL" disabled>
+          SALVAR VOO AQUI (Nivelar + 163 kt + Religar Tudo)
+        </button>
+        <button type="button" class="btn-small full-width" data-mod="STOP_LOOPS" disabled style="margin-top:6px;">
+          Desligar Apenas Modos Continuos
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

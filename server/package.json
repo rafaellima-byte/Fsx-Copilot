@@ -1,0 +1,13 @@
+{
+  "name": "fsx-copilot-server",
+  "version": "4.0.0",
+  "description": "FSX CoPilot v4 - Shared Cockpit Server, Checklists JSON, Live Map, Fast Approach & Mod Menu v2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

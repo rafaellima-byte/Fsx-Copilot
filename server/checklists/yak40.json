@@ -1,0 +1,171 @@
+{
+  "id": "yak40",
+  "name": "Yakovlev Yak-40 (Suprunov Design)",
+  "aircraftMatch": [
+    "yak-40",
+    "yak40",
+    "yakovlev"
+  ],
+  "phases": [
+    {
+      "name": "1. Energizacao & Equipamentos",
+      "items": [
+        {
+          "id": "yk_cb",
+          "text": "Disjuntores Esq/Dir (Shift+5) — TODOS LIGADOS"
+        },
+        {
+          "id": "yk_gpu",
+          "text": "Ground Service (Shift+0): Peso/CG + External Power"
+        },
+        {
+          "id": "yk_elec",
+          "text": "Chave Geral Eletrica -> GND PWR (27V/115V OK)"
+        },
+        {
+          "id": "yk_inv",
+          "text": "4 Inversores (36V e 115V) — LIGADOS"
+        },
+        {
+          "id": "yk_gmk",
+          "text": "GMK-1 alinhado (MAG -> Quick Align -> GYR)"
+        },
+        {
+          "id": "yk_agb",
+          "text": "3 Horizontes AGB-3K alinhados + RV-3M DH 100m"
+        },
+        {
+          "id": "yk_ap40",
+          "text": "AP-40 preparado (PWR + PITCH ON, luz RDY verde)"
+        }
+      ]
+    },
+    {
+      "name": "2. Partida (APU AI-9 + Motores 1-2-3)",
+      "items": [
+        {
+          "id": "yk_pumps",
+          "text": "Bombas L/R + Manometros + Freio Estac. ON",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "yk_bcn",
+          "text": "Luzes NAV e BEACON ligadas + Portas/Escada fechadas",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "yk_apu",
+          "text": "APU AI-9 ligada (RPM NORM + OIL PRESS NORM + 2-3 kg/cm2)"
+        },
+        {
+          "id": "yk_eng1",
+          "text": "Motor 1 (Esq) partido (54-56% Idle) + GEN 1 ON"
+        },
+        {
+          "id": "yk_apuoff",
+          "text": "APU resfriada (1-2 min) e desligada"
+        },
+        {
+          "id": "yk_eng23",
+          "text": "Motor 1 a 80% -> Partir Motores 2 e 3 + GEN 2/3 ON"
+        },
+        {
+          "id": "yk_bat",
+          "text": "Chave Geral -> BATTERY e desconectar GPU (Shift+0)"
+        }
+      ]
+    },
+    {
+      "name": "3. Taxi & Decolagem",
+      "items": [
+        {
+          "id": "yk_flaps20",
+          "text": "Flaps em 20 graus (segurar F7 ate callout)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "yk_stab",
+          "text": "Estabilizador ajustado conforme CG (min. +2 cabrar)"
+        },
+        {
+          "id": "yk_alt0",
+          "text": "Altimetros Comandante e Copiloto zerados (QFE)"
+        },
+        {
+          "id": "yk_landlt",
+          "text": "Farois em modo LAND ao entrar na pista",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "yk_gearup",
+          "text": "Apos decolagem: Trem recolhido (G)",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "yk_flaps0",
+          "text": "Acima de 120m: Flaps 0 (F5) + Pressurizacao ON",
+          "autoCheck": {
+            "var": "flaps",
+            "op": "==",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Aproximacao & Pouso",
+      "items": [
+        {
+          "id": "yk_ils",
+          "text": "Antena NAV RCVR em ILS + Frequencias ILS/ADF ajustadas"
+        },
+        {
+          "id": "yk_apoff",
+          "text": "No circuito: AP-40 DESLIGADO (voo manual a 300 km/h)"
+        },
+        {
+          "id": "yk_geardn",
+          "text": "8-10 NM: Trem baixado (3 verdes) a 300 km/h",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "yk_flaps35",
+          "text": "Final: Flaps 35 (F8) + Farois LAND + 220-230 km/h",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 2
+          }
+        },
+        {
+          "id": "yk_rev",
+          "text": "Toque: Alinhar eixo + Reverso Motor 2 (F2) ate 80 km/h"
+        }
+      ]
+    }
+  ]
+}

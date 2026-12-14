@@ -1,0 +1,187 @@
+{
+  "id": "b737",
+  "name": "Boeing 737-800 (Padrao FSX)",
+  "aircraftMatch": [
+    "737",
+    "boeing",
+    "airbus",
+    "a321",
+    "crj",
+    "learjet"
+  ],
+  "phases": [
+    {
+      "name": "1. Cabine & Partida",
+      "items": [
+        {
+          "id": "b_bat",
+          "text": "Bateria Master LIGADA",
+          "autoCheck": {
+            "var": "battery",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_avi",
+          "text": "Avionicos Master LIGADOS",
+          "autoCheck": {
+            "var": "avionics",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_pb",
+          "text": "Freio de Estacionamento ATIVADO",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_nav",
+          "text": "Luzes NAV e BEACON LIGADAS",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_pump",
+          "text": "Bombas de Combustivel LIGADAS",
+          "autoCheck": {
+            "var": "fuelPump1",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_alt",
+          "text": "Geradores / Alternadores LIGADOS",
+          "autoCheck": {
+            "var": "alt1",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Antes da Decolagem",
+      "items": [
+        {
+          "id": "b_flaps",
+          "text": "Flaps de Decolagem configurados",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_pitot",
+          "text": "Pitot Heat LIGADO",
+          "autoCheck": {
+            "var": "pitot",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_strobe",
+          "text": "Landing Lights & Strobes LIGADAS",
+          "autoCheck": {
+            "var": "lStrobe",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_pb_off",
+          "text": "Freio de Estacionamento SOLTO",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Subida & Cruzeiro",
+      "items": [
+        {
+          "id": "b_gearup",
+          "text": "Trem de Pouso RECOLHIDO",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "b_flaps0",
+          "text": "Flaps RECOLHIDOS (0)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "b_ap",
+          "text": "Piloto Automático (MCP) configurado",
+          "autoCheck": {
+            "var": "apMaster",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Aproximacao & Pouso",
+      "items": [
+        {
+          "id": "b_spoil",
+          "text": "Spoilers ARMADOS para pouso",
+          "autoCheck": {
+            "var": "spoilersArm",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_geardn",
+          "text": "Trem de Pouso BAIXADO",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_land",
+          "text": "Landing Lights LIGADAS",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "b_flaps_land",
+          "text": "Flaps de Pouso estendidos",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 3
+          }
+        }
+      ]
+    }
+  ]
+}

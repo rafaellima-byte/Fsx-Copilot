@@ -1,0 +1,25 @@
+# Dependencias Node.js
+node_modules/
+server/node_modules/
+
+# Build C# / .NET
+bridge/bin/
+bridge/obj/
+*.user
+*.suo
+
+# DLL proprietaria do SDK do FSX (cada usuario copia da sua instalacao)
+bridge/lib/*.dll
+
+# Scripts pessoais com IP local / VPN (nunca subir para o GitHub)
+*.local.bat
+*.local.ps1
+.env
+
+# Pacotes zip gerados localmente
+*.zip
+
+# Arquivos auxiliares do PatchHub / VS Code
+.patchhub-history/
+*.patchhub.json
+.vscode/

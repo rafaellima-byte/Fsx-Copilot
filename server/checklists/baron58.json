@@ -1,0 +1,123 @@
+{
+  "id": "baron58",
+  "name": "Beechcraft Baron 58 / Bimotor Pistao",
+  "aircraftMatch": [
+    "baron",
+    "beech",
+    "king air",
+    "cessna",
+    "piper",
+    "mooney"
+  ],
+  "phases": [
+    {
+      "name": "1. Pre-Partida & Motores",
+      "items": [
+        {
+          "id": "ga_pb",
+          "text": "Freio de Estacionamento ATIVADO",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_bat",
+          "text": "Bateria e Avionicos LIGADOS",
+          "autoCheck": {
+            "var": "battery",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_bcn",
+          "text": "Beacon LIGADO",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_mag",
+          "text": "Magnetos em BOTH",
+          "autoCheck": {
+            "var": "mag1",
+            "op": "==",
+            "value": 3
+          }
+        },
+        {
+          "id": "ga_alt",
+          "text": "Alternadores LIGADOS",
+          "autoCheck": {
+            "var": "alt1",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Decolagem",
+      "items": [
+        {
+          "id": "ga_flaps",
+          "text": "Flaps verificados / ajustados",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_pitot",
+          "text": "Pitot Heat LIGADO",
+          "autoCheck": {
+            "var": "pitot",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_land",
+          "text": "Landing & Strobe Lights ON",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pouso",
+      "items": [
+        {
+          "id": "ga_gear",
+          "text": "Trem de Pouso BAIXADO (3 verdes)",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "ga_flaps_l",
+          "text": "Flaps de Pouso estendidos",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 2
+          }
+        },
+        {
+          "id": "ga_mix",
+          "text": "Mistura Rica e Helices no Maximo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "generico",
+  "name": "Checklist Universal (Qualquer Aeronave)",
+  "aircraftMatch": [
+    "*"
+  ],
+  "phases": [
+    {
+      "name": "1. Preparacao",
+      "items": [
+        {
+          "id": "g_bat",
+          "text": "Bateria ligada",
+          "autoCheck": {
+            "var": "battery",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_avi",
+          "text": "Avionicos ligados",
+          "autoCheck": {
+            "var": "avionics",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_bcn",
+          "text": "Beacon / NAV ligados",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_pb",
+          "text": "Freio de estacionamento checado",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Decolagem",
+      "items": [
+        {
+          "id": "g_flaps",
+          "text": "Flaps de decolagem estendidos",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_land",
+          "text": "Farois de pouso ligados",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_gearup",
+          "text": "Apos decolar: Trem recolhido",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pouso",
+      "items": [
+        {
+          "id": "g_geardn",
+          "text": "Trem baixado",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "g_flaps_l",
+          "text": "Flaps de pouso estendidos",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 2
+          }
+        },
+        {
+          "id": "g_land_l",
+          "text": "Farois ligados e pista livre",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}
