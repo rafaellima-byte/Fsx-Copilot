@@ -1,0 +1,840 @@
+{
+  "id": "a320fd",
+  "name": "Airbus A320 (Project Airbus / FD-FMC v3)",
+  "aircraftMatch": [
+    "a320",
+    "airbus a320",
+    "pa320",
+    "a320fd",
+    "a320-200",
+    "a318",
+    "a319",
+    "a321"
+  ],
+  "phases": [
+    {
+      "name": "1. Pre-start Checklist",
+      "items": [
+        {
+          "id": "a320_ps_01",
+          "text": "Parking Brake — SET",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ps_02",
+          "text": "Throttle — IDLE",
+          "autoCheck": {
+            "var": "thr1",
+            "op": "<=",
+            "value": 2
+          }
+        },
+        {
+          "id": "a320_ps_03",
+          "text": "BATT Master Switch — ON",
+          "autoCheck": {
+            "var": "battery",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ps_04",
+          "text": "Battery Voltage — CHECK"
+        },
+        {
+          "id": "a320_ps_05",
+          "text": "Aircraft Lighting — OFF"
+        },
+        {
+          "id": "a320_ps_06",
+          "text": "Panel Lights — ON if required"
+        },
+        {
+          "id": "a320_ps_07",
+          "text": "Landing Gear Lever — CHECK DOWN",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ps_08",
+          "text": "Flaps — CHECK UP (0)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_ps_09",
+          "text": "Spoilers — CHECK RETRACTED",
+          "autoCheck": {
+            "var": "spoilers",
+            "op": "<=",
+            "value": 2
+          }
+        },
+        {
+          "id": "a320_ps_10",
+          "text": "APU — ON / CHECK 100% (se permitido no aeroporto)"
+        },
+        {
+          "id": "a320_ps_11",
+          "text": "APU GEN — ON / CHECK VOLTS"
+        },
+        {
+          "id": "a320_ps_12",
+          "text": "APU Bleed Valve Pressure — READ (pagina BLEED)"
+        },
+        {
+          "id": "a320_ps_13",
+          "text": "Fuel Quantity — CHECK"
+        },
+        {
+          "id": "a320_ps_14",
+          "text": "Gross Weight — CHECK"
+        },
+        {
+          "id": "a320_ps_15",
+          "text": "Pitot Heat / De-Ice — OFF",
+          "autoCheck": {
+            "var": "pitot",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_ps_16",
+          "text": "Fasten Seat Belts — ON"
+        },
+        {
+          "id": "a320_ps_17",
+          "text": "No Smoking Sign — ON"
+        },
+        {
+          "id": "a320_ps_18",
+          "text": "Check Weather (ATIS / Flight Services)"
+        },
+        {
+          "id": "a320_ps_19",
+          "text": "De-Ice — TEST / CHECK"
+        },
+        {
+          "id": "a320_ps_20",
+          "text": "Request Clearance (ATC)"
+        },
+        {
+          "id": "a320_ps_21",
+          "text": "Transponder — STAND BY"
+        },
+        {
+          "id": "a320_ps_22",
+          "text": "Beacon / Recogn. Lights — ON",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Start-up Checklist (ENG1 & ENG2)",
+      "items": [
+        {
+          "id": "a320_su_01",
+          "text": "Thrust Levers — IDLE",
+          "autoCheck": {
+            "var": "thr1",
+            "op": "<=",
+            "value": 2
+          }
+        },
+        {
+          "id": "a320_su_02",
+          "text": "Engine Area — CLEAR"
+        },
+        {
+          "id": "a320_su_03",
+          "text": "APU Bleed Valve — OPEN (verde na pagina BLEED) / X FEED Rotative em APU"
+        },
+        {
+          "id": "a320_su_04",
+          "text": "Engine Starter Switch — IGN START"
+        },
+        {
+          "id": "a320_su_05",
+          "text": "Fuel X FEED — OPEN"
+        },
+        {
+          "id": "a320_su_06",
+          "text": "ENG1 Fuel Pump — ON",
+          "autoCheck": {
+            "var": "fuelPump1",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_su_07",
+          "text": "ENG1 Starting Allowed — CHECK (triangulo verde na pagina BLEED)"
+        },
+        {
+          "id": "a320_su_08",
+          "text": "Master Starter Switch 1 — ON"
+        },
+        {
+          "id": "a320_su_09",
+          "text": "ENG1 (N2 > 20%): Fuel Flow & HYD PUMP ENG1 — CHECK ON"
+        },
+        {
+          "id": "a320_su_10",
+          "text": "ENG1: N1 subindo com N2 & Oil Pressure — CHECK"
+        },
+        {
+          "id": "a320_su_11",
+          "text": "ENG1 Bleed Valve — OPEN"
+        },
+        {
+          "id": "a320_su_12",
+          "text": "ENG1 Generator — CHECK ON",
+          "autoCheck": {
+            "var": "alt1",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_su_13",
+          "text": "X FEED Rotative Switch — ENGS (APU Bleed fecha temporariamente)"
+        },
+        {
+          "id": "a320_su_14",
+          "text": "ENG2 Fuel Pump — ON",
+          "autoCheck": {
+            "var": "fuelPump2",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_su_15",
+          "text": "ENG2 Starting Allowed — CHECK (triangulo verde na pagina BLEED)"
+        },
+        {
+          "id": "a320_su_16",
+          "text": "Master Starter Switch 2 — ON"
+        },
+        {
+          "id": "a320_su_17",
+          "text": "ENG2 (N2 > 20%): Fuel Flow & HYD PUMP ENG2 — CHECK ON"
+        },
+        {
+          "id": "a320_su_18",
+          "text": "ENG2: N1 subindo com N2 & Oil Pressure — CHECK"
+        },
+        {
+          "id": "a320_su_19",
+          "text": "ENG2 Bleed Valve — OPEN"
+        },
+        {
+          "id": "a320_su_20",
+          "text": "ENG2 Generator — CHECK ON",
+          "autoCheck": {
+            "var": "alt2",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_su_21",
+          "text": "Engine Starter Switch — MODE NORM"
+        },
+        {
+          "id": "a320_su_22",
+          "text": "Fuel X FEED — CLOSED"
+        },
+        {
+          "id": "a320_su_23",
+          "text": "APU Bleed Valve — CLOSED"
+        },
+        {
+          "id": "a320_su_24",
+          "text": "APU Generator & APU — OFF"
+        },
+        {
+          "id": "a320_su_25",
+          "text": "X FEED Rotative Switch — AUTO (ou SHUT)"
+        },
+        {
+          "id": "a320_su_26",
+          "text": "HYD Electrical Pump — ON & HYD Pressure CHECKED"
+        },
+        {
+          "id": "a320_su_27",
+          "text": "FLT CTL: ELAC1, SEC1, FAC1 — ON (se desejado)"
+        },
+        {
+          "id": "a320_su_28",
+          "text": "FLT CTL: ELAC2, SEC2, SEC3, FAC3 — ON"
+        }
+      ]
+    },
+    {
+      "name": "3. Before Taxi & Pushback",
+      "items": [
+        {
+          "id": "a320_bt_01",
+          "text": "Nav. Lights — ON",
+          "autoCheck": {
+            "var": "lNav",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_bt_02",
+          "text": "Taxi Lights — ON",
+          "autoCheck": {
+            "var": "lTaxi",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_bt_03",
+          "text": "MAST WARN — RESET (pressionar botao)"
+        },
+        {
+          "id": "a320_bt_04",
+          "text": "MAST CAUT — CHECK OFF"
+        },
+        {
+          "id": "a320_bt_05",
+          "text": "Flight Controls — CHECK FREE AND CORRECT"
+        },
+        {
+          "id": "a320_bt_06",
+          "text": "Heading Indicator / Altimeters — SET"
+        },
+        {
+          "id": "a320_bt_07",
+          "text": "Standby Instruments — SET"
+        },
+        {
+          "id": "a320_bt_08",
+          "text": "VOR 1 & VOR 2 — ON"
+        },
+        {
+          "id": "a320_bt_09",
+          "text": "Radios & Avionics — ON / SET for Departure",
+          "autoCheck": {
+            "var": "avionics",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_bt_10",
+          "text": "ADIRS — ON"
+        },
+        {
+          "id": "a320_bt_11",
+          "text": "Autopilot (HDG, ALT, SPEED, VS) — SET (nao ativar)"
+        },
+        {
+          "id": "a320_bt_12",
+          "text": "Auto-throttle — ON (nao ativar SPEED)",
+          "autoCheck": {
+            "var": "apAtArm",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_bt_13",
+          "text": "Flight Director (F/D) — ON",
+          "autoCheck": {
+            "var": "apFd",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_bt_14",
+          "text": "Auto-brake — SET RTO"
+        },
+        {
+          "id": "a320_bt_15",
+          "text": "Anti-skid — ON"
+        },
+        {
+          "id": "a320_bt_16",
+          "text": "Elevator Trim — SET for takeoff (-0.5 a -1 deg leve / 0 deg peso max)"
+        },
+        {
+          "id": "a320_bt_17",
+          "text": "Request Taxi Clearance & Pushback (SHIFT+P se no gate)"
+        }
+      ]
+    },
+    {
+      "name": "4. Taxi & Before Take-off",
+      "items": [
+        {
+          "id": "a320_tx_01",
+          "text": "Parking Brake — RELEASE",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_tx_02",
+          "text": "Taxi to assigned runway — Max. Speed 20 kts"
+        },
+        {
+          "id": "a320_tx_03",
+          "text": "Brakes / Gyro / Turn Coordinator — CHECK durante o taxi"
+        },
+        {
+          "id": "a320_tx_04",
+          "text": "Ponto de Espera: Parking Brake SET & Throttle IDLE"
+        },
+        {
+          "id": "a320_tx_05",
+          "text": "Elevator Trim — CHECK SET for takeoff"
+        },
+        {
+          "id": "a320_tx_06",
+          "text": "Flaps — Pos. 1+F ou 2 (F7)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_tx_07",
+          "text": "Spoilers — RETRACTED",
+          "autoCheck": {
+            "var": "spoilers",
+            "op": "<=",
+            "value": 2
+          }
+        },
+        {
+          "id": "a320_tx_08",
+          "text": "Flight & Engine Instruments — CHECK"
+        },
+        {
+          "id": "a320_tx_09",
+          "text": "Takeoff Data (V1, VR, V2) & Nav. Equipment — CHECK"
+        },
+        {
+          "id": "a320_tx_10",
+          "text": "Landing Lights — ON",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_tx_11",
+          "text": "Taxi Lights — OFF",
+          "autoCheck": {
+            "var": "lTaxi",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_tx_12",
+          "text": "Strobe Light — ON",
+          "autoCheck": {
+            "var": "lStrobe",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_tx_13",
+          "text": "Pitot Heat — ON & De-Ice AS REQUIRED",
+          "autoCheck": {
+            "var": "pitot",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_tx_14",
+          "text": "Transponder — ON"
+        },
+        {
+          "id": "a320_tx_15",
+          "text": "Auto-throttle ARM (se usar TO/GA) & Autopilot HDG/ALT/SPD/VS Adjusted"
+        },
+        {
+          "id": "a320_tx_16",
+          "text": "Airbrake Lever — CHECK UP (tecla [:])"
+        },
+        {
+          "id": "a320_tx_17",
+          "text": "Request Take Off Clearance"
+        }
+      ]
+    },
+    {
+      "name": "5. Take-off & Climb-out",
+      "items": [
+        {
+          "id": "a320_to_01",
+          "text": "TO/GA Mode (CTRL+SHIFT+R se requerido) & Thrust Lever 100% N1"
+        },
+        {
+          "id": "a320_to_02",
+          "text": "Takeoff Thrust VERIFY & Brakes RELEASE"
+        },
+        {
+          "id": "a320_to_03",
+          "text": "V1 (137 KIAS) -> VR (circulo magenta PFD) -> Pitch 10 deg nose up"
+        },
+        {
+          "id": "a320_to_04",
+          "text": "V2 (160 KIAS) & Positive Climb Rate -> Touch Brakes"
+        },
+        {
+          "id": "a320_to_05",
+          "text": "Landing Gear — RETRACT (G)",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_to_06",
+          "text": "Auto-brake — OFF & Anti-skid — OFF"
+        },
+        {
+          "id": "a320_to_07",
+          "text": "At 1,000 ft AGL or 180 KIAS: Retract Flaps to Pos. 1 (F6)"
+        },
+        {
+          "id": "a320_to_08",
+          "text": "At 210 KIAS: Retract Slats (Flaps 0 / F6)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_to_09",
+          "text": "Climb-out: Trim 250 KIAS / 1,800 fpm & Auto-pilot / A/T ACTIVATE",
+          "autoCheck": {
+            "var": "apMaster",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_to_10",
+          "text": "At 10,000 ft: Fasten Seat Belts OFF, No Smoking OFF (opc), Landing Lights OFF",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_to_11",
+          "text": "10,000-18,000 ft: 290 KIAS (2,200-3,000 fpm)"
+        },
+        {
+          "id": "a320_to_12",
+          "text": "At Transition Altitude (FL180): Reset Altimeter STD (1013.25)"
+        },
+        {
+          "id": "a320_to_13",
+          "text": "Acima FL180: 310 KIAS -> FL250 M 0.74 -> FL280+ M 0.77"
+        }
+      ]
+    },
+    {
+      "name": "6. Cruise & Descent",
+      "items": [
+        {
+          "id": "a320_cr_01",
+          "text": "Cruise: Accelerate to M 0.77 / M 0.80 & Trim AS NECESSARY"
+        },
+        {
+          "id": "a320_cr_02",
+          "text": "Cruise: Engine + Instruments, Fuel Quantity, Radios & AP — CHECK"
+        },
+        {
+          "id": "a320_cr_03",
+          "text": "Descent: Check ATIS / Airport Info / Weather & Altimeter"
+        },
+        {
+          "id": "a320_cr_04",
+          "text": "Descent: Radios, Avionics & Approach Procedure — SET / REVIEW"
+        },
+        {
+          "id": "a320_cr_05",
+          "text": "Descent: Fuel Quantity/Balance & De-Ice AS REQUIRED"
+        },
+        {
+          "id": "a320_cr_06",
+          "text": "Descent Speed: FL390-250 M 0.72 -> FL250-180 290 kt -> FL180 QNH Local"
+        },
+        {
+          "id": "a320_cr_07",
+          "text": "Abaixo FL180: 280 KIAS -> Abaixo 10,000 ft: 250 KIAS -> Aprox. ILS 225 KIAS"
+        }
+      ]
+    },
+    {
+      "name": "7. Approach Checklist",
+      "items": [
+        {
+          "id": "a320_ap_01",
+          "text": "Fasten Seat Belts & No Smoking Sign — ON"
+        },
+        {
+          "id": "a320_ap_02",
+          "text": "APU — ON / CHECK RUN, APU Bleed READ & APU Gen ON"
+        },
+        {
+          "id": "a320_ap_03",
+          "text": "X FEED Rotative Switch — AUTO"
+        },
+        {
+          "id": "a320_ap_04",
+          "text": "Avionics + Radios — SET"
+        },
+        {
+          "id": "a320_ap_05",
+          "text": "Auto-Spoilers — ARM",
+          "autoCheck": {
+            "var": "spoilersArm",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ap_06",
+          "text": "Auto-brake — SET"
+        },
+        {
+          "id": "a320_ap_07",
+          "text": "200 KIAS (Simbolo 1 PFD) -> Flaps Pos. 1+F (F7)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ap_08",
+          "text": "190 KIAS (Simbolo 2 PFD) -> Flaps Pos. 2 (F7)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 2
+          }
+        },
+        {
+          "id": "a320_ap_09",
+          "text": "Landing Lights — ON",
+          "autoCheck": {
+            "var": "lLand",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ap_10",
+          "text": "180 KIAS (LOC interception) -> Landing Gear DOWN (G)",
+          "autoCheck": {
+            "var": "gear",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ap_11",
+          "text": "Turning toward runway: Flaps Pos. 3 (F7) & Autopilot APR (se ILS)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 3
+          }
+        },
+        {
+          "id": "a320_ap_12",
+          "text": "Final Glideslope: Vref -> Flaps Pos. 4 (F7)",
+          "autoCheck": {
+            "var": "flaps",
+            "op": ">=",
+            "value": 4
+          }
+        },
+        {
+          "id": "a320_ap_13",
+          "text": "Parking Brake VERIFY OFF, Anti-skid ON, Auto-brake ON, De-Ice AS REQ."
+        }
+      ]
+    },
+    {
+      "name": "8. Landing & Taxi To Ramp",
+      "items": [
+        {
+          "id": "a320_ld_01",
+          "text": "Landing Gear — CHECK DOWN & Airspeed Vref (ponto verde ASI)"
+        },
+        {
+          "id": "a320_ld_02",
+          "text": "Manual: AP APR OFF acima da DH (ou Auto-flare se GW < 55.500 kg)"
+        },
+        {
+          "id": "a320_ld_03",
+          "text": "At 20 ft: Thrust Lever — SET to ZERO (IDLE)"
+        },
+        {
+          "id": "a320_ld_04",
+          "text": "Touchdown: AP/A-T/TOGA OFF, Spoilers VERIFY EXTENDED, Reverse (F2)"
+        },
+        {
+          "id": "a320_ld_05",
+          "text": "At 60 kts: Reverse Thrust OFF (IDLE) & Brakes AS REQUIRED"
+        },
+        {
+          "id": "a320_ld_06",
+          "text": "Fora da pista: Strobe OFF, Landing Lights OFF, Taxi Lights ON",
+          "autoCheck": {
+            "var": "lTaxi",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_ld_07",
+          "text": "Flaps — UP (0) & Spoilers — RETRACTED",
+          "autoCheck": {
+            "var": "flaps",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_ld_08",
+          "text": "Auto-brake — OFF, Transponder 1200/OFF, Elevator Trim TAKEOFF SETTING"
+        },
+        {
+          "id": "a320_ld_09",
+          "text": "Taxi to Ramp — Max. 20 kts"
+        }
+      ]
+    },
+    {
+      "name": "9. Shutdown & Securing Aircraft",
+      "items": [
+        {
+          "id": "a320_sd_01",
+          "text": "Parking Brake — SET & Throttle — IDLE",
+          "autoCheck": {
+            "var": "parkBrake",
+            "op": "==",
+            "value": 1
+          }
+        },
+        {
+          "id": "a320_sd_02",
+          "text": "Pitot Heat / De-Ice — OFF",
+          "autoCheck": {
+            "var": "pitot",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_sd_03",
+          "text": "Taxi, Nav, Beacon & Recogn. Lights — OFF",
+          "autoCheck": {
+            "var": "lBeacon",
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "id": "a320_sd_04",
+          "text": "F/D, Anti-skid & Auto-brake — OFF"
+        },
+        {
+          "id": "a320_sd_05",
+          "text": "Master Starter Switches 1 & 2 — OFF / Engine Starter — MODE NORM"
+        },
+        {
+          "id": "a320_sd_06",
+          "text": "ENG Fuel Pumps 1 & 2 — OFF & Fuel X FEED — CLOSED"
+        },
+        {
+          "id": "a320_sd_07",
+          "text": "ENG1 & 2 Bleed Valves — CLOSED & X FEED Rotative — SHUT"
+        },
+        {
+          "id": "a320_sd_08",
+          "text": "APU GEN — OFF, APU Bleed — CLOSED, APU — OFF"
+        },
+        {
+          "id": "a320_sd_09",
+          "text": "ENG1 & 2 Hydraulic Pumps & HYD ELEC PUMP — OFF"
+        },
+        {
+          "id": "a320_sd_10",
+          "text": "FLT CTL (ELAC/SEC/FAC) & ADIRS — OFF"
+        },
+        {
+          "id": "a320_sd_11",
+          "text": "No Smoking, Seat Belts & Panel Lights — OFF"
+        },
+        {
+          "id": "a320_sd_12",
+          "text": "BATT Master Switch — OFF (Securing Aircraft: tudo OFF)",
+          "autoCheck": {
+            "var": "battery",
+            "op": "==",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Emergencias (Referencia Rapida)",
+      "items": [
+        {
+          "id": "a320_em_01",
+          "text": "FOGO NO MOTOR: Extinguisher DISCHARGE -> Starter/Fuel Pump/GEN/HYD OFF -> Bleed CLOSED -> X Feed OPEN"
+        },
+        {
+          "id": "a320_em_02",
+          "text": "FOGO NA APU: APU Extinguisher DISCHARGE -> APU OFF -> APU GEN OFF -> APU Bleed CLOSED"
+        },
+        {
+          "id": "a320_em_03",
+          "text": "FALHA DE MOTOR: APU ON -> APU Bleed OPEN -> X FEED Rotative APU -> APU GEN ON -> Motor afetado OFF"
+        }
+      ]
+    }
+  ]
+}

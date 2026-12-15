@@ -170,10 +170,16 @@
     }
 
     map = L.map('liveMap', { zoomControl: true }).setView([-15.79, -47.88], 5);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 18
+    const osmDark = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      className: 'osm-dark-tiles',
+      maxZoom: 19
     }).addTo(map);
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri',
+      maxZoom: 18
+    });
+    L.control.layers({ 'Mapa Escuro': osmDark, 'Satelite': esriSat }).addTo(map);
 
     trailLine = L.polyline(trailCoords, { color: '#3b82f6', weight: 3, opacity: 0.85 }).addTo(map);
     planLine = L.polyline([], { color: '#f59e0b', weight: 2.5, dashArray: '6, 6' }).addTo(map);

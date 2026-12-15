@@ -326,6 +326,9 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   background: #090d14;
   overflow: hidden;
 }
+.osm-dark-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}
 
 .approach-box {
   background: var(--bg);
